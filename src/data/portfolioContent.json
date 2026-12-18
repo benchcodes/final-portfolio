@@ -127,18 +127,6 @@
         "category": "Academic recognition",
         "detail": "Made the Dean's List for consistent academic performance.",
         "icon": "✦"
-      },
-      {
-        "title": "Best Capstone Paper",
-        "category": "Research award",
-        "detail": "Awarded for the best capstone research paper.",
-        "icon": "♜"
-      },
-      {
-        "title": "Best Capstone System",
-        "category": "Technical award",
-        "detail": "Awarded for the best working capstone system.",
-        "icon": "⌘"
       }
     ],
     "certifications": [
