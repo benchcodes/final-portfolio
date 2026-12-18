@@ -3,134 +3,161 @@
   "name": "Bench Matthew Culubong",
   "role": "Software Developer",
   "profilePhoto": "/images/profile.jpg",
-  "intro": "I build responsive, user-focused web experiences with modern technologies and thoughtful interface design.",
+  "github": "https://github.com/benchcodes",
+  "intro": "Computer Science student at National University building web apps with React, Java, and PostgreSQL. Currently looking for an internship where I can do real engineering work.",
   "about": {
     "title": "About Me",
     "paragraphs": [
-      "I'm a passionate software developer with a keen interest in building meaningful web applications. With expertise in modern web technologies, I strive to create clean, efficient, and user-friendly solutions.",
-      "I believe in continuous learning and staying updated with the latest industry trends and best practices. When I'm not coding, you can find me exploring new technologies or contributing to open-source projects."
+      "I'm a Computer Science student at National University in Manila and a working student. I like building software end to end, from the interface down to the database, and most of what I know comes from projects: a photobooth web app used at events, a parking reservation app backed by Firebase, a product inventory system built with Express and PostgreSQL, and a zodiac consultation site with a Java backend.",
+      "Right now I'm looking for an internship where I can contribute to a real engineering team. On campus, I'm part of the Media Team for the College of Computing and Information Technology (CCIT), where I help document and coordinate events. I also volunteer with my parish's media ministry."
     ]
   },
   "skillsSection": {
-    "title": "Skills & Expertise",
-    "description": "A diverse skill set that allows me to tackle projects from concept to deployment"
+    "title": "Skills & Tools",
+    "description": "The languages, frameworks, and tools I actually use to build projects."
   },
   "skills": [
     {
       "icon": "code",
-      "title": "Frontend Development",
-      "subtitle": "React, TypeScript, Next.js, Tailwind CSS, MySQL",
+      "title": "Frontend",
+      "subtitle": "Building the interface",
       "skills": [
-        "React & Next.js",
-        "TypeScript",
+        "React",
+        "JavaScript (ES6+)",
+        "HTML5 & CSS3",
         "Tailwind CSS",
-        "Motion animations"
+        "Vite"
       ]
     },
     {
       "icon": "database",
-      "title": "Backend Development",
-      "subtitle": "Node.js, Python, PostgreSQL",
+      "title": "Backend & Data",
+      "subtitle": "APIs, databases, and server logic",
       "skills": [
         "Node.js & Express",
-        "Python & Django",
+        "Java",
         "PostgreSQL",
-        "REST & GraphQL APIs"
+        "Firebase Firestore",
+        "REST APIs"
       ]
     },
     {
       "icon": "design",
-      "title": "UI/UX Design",
-      "subtitle": "Figma, Adobe Photoshop, Framer, Canva",
+      "title": "Design & Workflow",
+      "subtitle": "Design and everyday tools",
       "skills": [
-        "Figma & Adobe Photoshop",
-        "Framer",
-        "Prototyping",
-        "Design Systems"
+        "Figma",
+        "Canva",
+        "Adobe Photoshop",
+        "Git & GitHub",
+        "VS Code"
       ]
     }
   ],
   "projects": {
-    "kicker": "Selected work",
-    "title": "Work Gallery",
-    "description": "A collection of systems, digital projects, and technical work I've built.",
-    "moreLabel": "View More Projects",
-    "moreLink": "#contact",
+    "kicker": "Projects",
+    "title": "Things I've Built",
+    "description": "A photobooth web app, a parking reservation system, an inventory manager, and a zodiac consultation app. Screenshots are from the actual projects.",
+    "moreLabel": "More on GitHub",
+    "moreLink": "https://github.com/benchcodes",
     "items": [
       {
-        "image": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1000&h=560&fit=crop",
-        "title": "Parkingan ni Benjo",
-        "description": "A full-featured e-commerce platform with real-time inventory management, payment processing, and analytics dashboard.",
+        "image": "/images/projects/frameflow-photobooth.jpg",
+        "title": "FRAMEFLOW Photobooth",
+        "description": "An event photobooth web app. Guests choose a frame, take photos with filters, and get a printable strip or 4×6 sheet, a boomerang GIF, and a QR link to the digital copies. Operators can upload custom frames, share photos through Supabase Storage, archive originals to Google Drive, and email guests from the connected Google account using serverless functions on Vercel.",
         "tags": [
           "React",
-          "Node.js",
-          "PostgreSQL",
-          "Stripe"
-        ],
-        "link": "#contact"
-      },
-      {
-        "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1000&h=560&fit=crop",
-        "title": "Chapi",
-        "description": "Collaborative task management tool with real-time updates, team workspaces, and productivity analytics.",
-        "tags": [
-          "Next.js",
-          "TypeScript",
+          "Tailwind CSS",
           "Supabase",
-          "Tailwind"
+          "Google APIs",
+          "Vercel"
         ],
-        "link": "#contact"
+        "liveLink": "https://photobooth-ten-rosy.vercel.app/",
+        "repoLink": ""
       },
       {
-        "image": "https://images.unsplash.com/photo-1519125323398-675f0ddb6308?w=1000&h=560&fit=crop",
-        "title": "Zodiac Prophecy",
-        "description": "A portfolio website for a creative agency featuring smooth animations and interactive galleries.",
+        "image": "/images/projects/parkingan-ni-benjo.jpg",
+        "title": "Parkingan ni Benjo",
+        "description": "A multi-level parking slot reservation app. Drivers sign in, pick a floor, see which slots are open, and reserve a spot; bookings sync in real time through Firebase Firestore and admins manage them from a separate dashboard.",
+        "tags": [
+          "HTML/CSS",
+          "JavaScript",
+          "Firebase",
+          "Firestore"
+        ],
+        "liveLink": "",
+        "repoLink": "https://github.com/benchcodes/Parking-Slot-Project"
+      },
+      {
+        "image": "/images/projects/chapi.jpg",
+        "title": "Chapi",
+        "description": "A product inventory system built for an algorithms course. Customers browse products by stock status, price, or name while admins add, edit, and delete items. Search and sorting run on hand-written data structures and algorithms: binary search tree, hash table, bubble sort, selection sort, and quick sort.",
         "tags": [
           "React",
-          "Motion",
-          "Three.js",
-          "GSAP"
+          "Express",
+          "PostgreSQL",
+          "Drizzle ORM"
         ],
-        "link": "#contact"
+        "liveLink": "",
+        "repoLink": ""
+      },
+      {
+        "image": "/images/projects/zodiac-prophecy.jpg",
+        "title": "Zodiac Prophecy",
+        "description": "An interactive zodiac consultation site. Enter your birthdate and it returns your sign, traits, lucky number, and a daily prophecy across love, career, health, and wealth. The frontend is vanilla HTML, CSS, and JavaScript; the backend is a Java HTTP server with OOP service layers, REST endpoints, an admin dashboard, and CSV/JSON export.",
+        "tags": [
+          "Java",
+          "JavaScript",
+          "HTML/CSS",
+          "REST API"
+        ],
+        "liveLink": "",
+        "repoLink": "https://github.com/benchcodes/zodiacprohecy"
       }
     ]
   },
   "awards": {
     "kicker": "Recognition",
-    "title": "Awards & Achievements",
-    "description": "A collection of academic and professional recognitions that reflect my dedication to excellence.",
-    "photos": [
-      "/images/1793940495842-1gqhkh-cool-xbox-profile-pictures-9dtcc745il694rjs.jpg",
-      "https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=700&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1564981797816-1043664bf78d?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1531482615713-2afd69097998?w=700&h=900&fit=crop"
-    ],
+    "title": "Awards & Certifications",
+    "description": "Academic honors and completed Microsoft Learn modules.",
+    "photos": [],
     "items": [
       {
         "title": "Dean's Lister",
         "category": "Academic recognition",
-        "detail": "Recognized for consistent academic excellence and outstanding performance.",
+        "detail": "Made the Dean's List for consistent academic performance.",
         "icon": "✦"
       },
       {
         "title": "Best Capstone Paper",
         "category": "Research award",
-        "detail": "Awarded for the quality, clarity, and practical value of the capstone research.",
+        "detail": "Awarded for the best capstone research paper.",
         "icon": "♜"
       },
       {
         "title": "Best Capstone System",
         "category": "Technical award",
-        "detail": "Recognized for delivering an innovative and reliable software system.",
+        "detail": "Awarded for the best working capstone system.",
         "icon": "⌘"
+      }
+    ],
+    "certifications": [
+      {
+        "title": "Introduction to AI concepts",
+        "issuer": "Microsoft Learn",
+        "date": "August 2025"
+      },
+      {
+        "title": "Describe cloud computing",
+        "issuer": "Microsoft Learn",
+        "date": "August 2025"
       }
     ]
   },
   "contact": {
     "email": "culubongbenchmatthew@gmail.com",
-    "phone": "09817454414",
+    "phone": "+63 981 745 4414",
     "phoneLink": "+639817454414",
-    "location": "Municipality of Pateros, Philippines"
+    "location": "Pateros, Metro Manila, Philippines"
   }
 }

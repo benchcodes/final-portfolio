@@ -1,32 +1,21 @@
-import { lazy, Suspense } from 'react'
 import { usePortfolioContent } from '../context/usePortfolioContent'
-import { canUse3D } from '../lib/canUse3D'
-
-const PortraitScene = lazy(() => import('./PortraitScene'))
-const use3D = canUse3D()
 
 function Profile() {
   const portfolioContent = usePortfolioContent()
   return (
     <div className="profile-float profile-scene relative" aria-label="Profile portrait">
-      {use3D && (
-        <Suspense fallback={null}>
-          <PortraitScene />
-        </Suspense>
-      )}
-      <div className="profile-orbit profile-orbit-outer" aria-hidden="true" />
-      <div className="profile-orbit profile-orbit-inner" aria-hidden="true" />
-      <div aria-hidden="true" className="profile-aura absolute -inset-8 rounded-full" />
       <div className="profile-frame relative rounded-full p-[3px]">
         <div className="profile-frame-inner relative overflow-hidden rounded-full p-1">
           <img
             src={portfolioContent.profilePhoto}
             alt={portfolioContent.name}
-            className="h-40 w-40 rounded-full object-cover sm:h-64 sm:w-64"
+            className="h-40 w-40 rounded-full object-cover sm:h-56 sm:w-56"
           />
         </div>
       </div>
-      <div className="profile-status" aria-hidden="true"><span /> Available for opportunities</div>
+      <div className="profile-status">
+        <span aria-hidden="true" /> Open to internships
+      </div>
     </div>
   )
 }

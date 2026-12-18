@@ -332,14 +332,15 @@ function PortfolioEditor({ onClose }) {
                   <ImageField label="Project photo path" value={project.image} onChange={(value) => update(['projects', 'items', index, 'image'], value)} />
                   <div className="grid gap-3 sm:grid-cols-2">
                     <Field label="Project name" value={project.title} onChange={(value) => update(['projects', 'items', index, 'title'], value)} />
-                    <Field label="Project link" value={project.link} onChange={(value) => update(['projects', 'items', index, 'link'], value)} />
+                    <Field label="Live site link" value={project.liveLink ?? ''} onChange={(value) => update(['projects', 'items', index, 'liveLink'], value)} />
+                    <Field label="Source code link" value={project.repoLink ?? ''} onChange={(value) => update(['projects', 'items', index, 'repoLink'], value)} />
                     <Field label="Description" value={project.description} onChange={(value) => update(['projects', 'items', index, 'description'], value)} multiline rows={3} />
                     <Field label="Tags (comma separated)" value={project.tags.join(', ')} onChange={(value) => update(['projects', 'items', index, 'tags'], parseTags(value))} multiline rows={3} />
                   </div>
                 </div>
               ))}
             </div>
-            <button type="button" onClick={() => append(['projects', 'items'], { image: '', title: '', description: '', tags: [], link: '#contact' })} className={`${buttonClass} mt-3`}>+ Add project</button>
+            <button type="button" onClick={() => append(['projects', 'items'], { image: '', title: '', description: '', tags: [], liveLink: '', repoLink: '' })} className={`${buttonClass} mt-3`}>+ Add project</button>
           </EditorSection>
 
           <EditorSection title="Awards & photos" description="Add or remove awards and gallery photos.">

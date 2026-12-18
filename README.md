@@ -37,9 +37,9 @@ Open the URL shown by Vite, usually `http://localhost:5173`.
 
 The portfolio content is stored in [`src/data/portfolioContent.json`](./src/data/portfolioContent.json). Update this file to change:
 
-- Name, role, introduction, and About text
-- Skills and projects
-- Awards
+- Name, github URL, introduction, and About text
+- Skills and projects (each project has a `liveLink` and `repoLink`; the links only render when filled in)
+- Awards, certifications, and award entries
 - Contact details
 - Profile and project image paths
 

@@ -1,4 +1,3 @@
-import { useCallback, useState } from 'react'
 import Header from './components/Header'
 import Profile from './components/Profile'
 import NameSection from './components/NameSection'
@@ -8,15 +7,10 @@ import Project from './components/Project'
 import Awards from './components/Awards'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
-import ScrollReveal from './components/ScrollReveal'
-import InteractiveEffects from './components/InteractiveEffects'
-import IntroSplash from './components/IntroSplash'
 import PortfolioEditor from './components/PortfolioEditor'
 import './App.css'
 
 function App() {
-  const [showIntro, setShowIntro] = useState(true)
-  const completeIntro = useCallback(() => setShowIntro(false), [])
   const currentPath = window.location.pathname.replace(/\/+$/, '') || '/'
 
   if (currentPath === '/admin') {
@@ -25,44 +19,23 @@ function App() {
 
   return (
     <>
-      {showIntro && <IntroSplash onComplete={completeIntro} />}
-      <InteractiveEffects />
       <Header />
-      <div id="home" className="hero-section relative flex flex-col items-center justify-center overflow-hidden bg-linear-to-b from-black via-[#080808] to-black py-16 pt-32">
-        <div className="hero-grid absolute inset-0" aria-hidden="true" />
-        <div className="hero-orb hero-orb-one" aria-hidden="true" />
-        <div className="hero-orb hero-orb-two" aria-hidden="true" />
-        <ScrollReveal>
-          <Profile />
-        </ScrollReveal>
-        <ScrollReveal className="scroll-reveal-delay-1">
-          <NameSection />
-        </ScrollReveal>
+      <div id="home" className="hero-section relative flex flex-col items-center justify-center overflow-hidden bg-black py-16 pt-32">
+        <Profile />
+        <NameSection />
       </div>
       <div id="about">
-        <ScrollReveal>
-          <AboutMe />
-        </ScrollReveal>
+        <AboutMe />
       </div>
       <div id="skills">
-        <ScrollReveal>
-          <Skills />
-        </ScrollReveal>
+        <Skills />
       </div>
       <div id="projects">
-        <ScrollReveal>
-          <Project />
-        </ScrollReveal>
+        <Project />
       </div>
-      <div>
-        <ScrollReveal>
-          <Awards />
-        </ScrollReveal>
-      </div>
+      <Awards />
       <div id="contact">
-        <ScrollReveal>
-          <Contact />
-        </ScrollReveal>
+        <Contact />
       </div>
       <Footer />
     </>
