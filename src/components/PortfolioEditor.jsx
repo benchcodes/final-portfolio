@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase'
 import fallbackContent from '../data/portfolioContent'
 
-const inputClass = 'mt-1 w-full rounded-lg border border-white/10 bg-black/40 px-3 py-2.5 text-sm text-white outline-none transition focus:border-purple-400/70 focus:ring-2 focus:ring-purple-500/20'
+const inputClass = 'mt-1 w-full rounded-lg border border-white/35 bg-black/40 px-3 py-2.5 text-sm text-white transition focus:border-purple-400/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-400'
 const buttonClass = 'rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs font-medium text-slate-200 transition hover:border-purple-400/40 hover:bg-purple-500/10'
 
 function Field({ label, value, onChange, multiline = false, rows = 3, type = 'text' }) {
@@ -63,10 +63,10 @@ function ImageField({ label, value, onChange }) {
   return (
     <div>
       <Field label={label} value={value} onChange={onChange} />
-      <p className="mt-1.5 text-xs text-slate-500">Paste an image URL or path above, or upload a photo from your device (JPG, PNG, WebP, or GIF; up to 8 MB).</p>
+      <p className="mt-1.5 text-xs text-slate-400">Paste an image URL or path above, or upload a photo from your device (JPG, PNG, WebP, or GIF; up to 8 MB).</p>
       <div className="mt-2 flex flex-wrap items-center gap-3">
         <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-purple-400/30 bg-purple-500/10 px-3 py-2 text-xs font-medium text-purple-100 transition hover:border-purple-300/60 hover:bg-purple-500/20">
-          {uploading ? 'Uploading…' : 'Choose photo'}
+          {uploading ? 'Uploadingâ€¦' : 'Choose photo'}
           <input className="sr-only" type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={uploadImage} disabled={uploading} />
         </label>
         {value && <img src={value} alt="Selected preview" className="h-12 w-20 rounded-md border border-white/10 object-cover" />}
@@ -81,7 +81,7 @@ function EditorSection({ title, description, children }) {
     <section className="rounded-2xl border border-white/10 bg-white/[0.025] p-5 sm:p-6">
       <div className="mb-5">
         <h2 className="text-lg font-semibold text-white">{title}</h2>
-        {description && <p className="mt-1 text-xs leading-relaxed text-slate-500">{description}</p>}
+        {description && <p className="mt-1 text-xs leading-relaxed text-slate-400">{description}</p>}
       </div>
       {children}
     </section>
@@ -95,7 +95,7 @@ function parseTags(value) {
 
 function PortfolioEditor({ onClose }) {
   const [draft, setDraft] = useState(null)
-  const [status, setStatus] = useState('Loading saved content…')
+  const [status, setStatus] = useState('Loading saved contentâ€¦')
   const [saving, setSaving] = useState(false)
   const [session, setSession] = useState(null)
   const [email, setEmail] = useState('')
@@ -151,7 +151,7 @@ function PortfolioEditor({ onClose }) {
   async function signIn(event) {
     event.preventDefault()
     setSigningIn(true)
-    setStatus('Signing in…')
+    setStatus('Signing inâ€¦')
     const { error } = await supabase.auth.signInWithPassword({ email, password })
     setStatus(error ? error.message : 'Signed in.')
     setSigningIn(false)
@@ -186,7 +186,7 @@ function PortfolioEditor({ onClose }) {
   async function saveChanges(event) {
     event.preventDefault()
     setSaving(true)
-    setStatus('Saving…')
+    setStatus('Savingâ€¦')
 
     try {
       const contentToSave = structuredClone(draft)
@@ -198,7 +198,7 @@ function PortfolioEditor({ onClose }) {
         .from('portfolio_content')
         .upsert({ id: 1, content: contentToSave })
       if (error) throw error
-      setStatus('Saved to Supabase. Reloading the portfolio…')
+      setStatus('Saved to Supabase. Reloading the portfolioâ€¦')
       window.setTimeout(() => window.location.reload(), 500)
     } catch (error) {
       setStatus(error.message)
@@ -222,9 +222,9 @@ function PortfolioEditor({ onClose }) {
               <Field label="Email" value={email} onChange={setEmail} type="email" />
               <Field label="Password" value={password} onChange={setPassword} type="password" />
               <button type="submit" disabled={signingIn} className="rounded-lg bg-purple-600 px-4 py-2 text-xs font-semibold text-white disabled:opacity-60">
-                {signingIn ? 'Signing in…' : 'Sign in'}
+                {signingIn ? 'Signing inâ€¦' : 'Sign in'}
               </button>
-              {status !== 'Loading saved content…' && <p className="text-xs text-rose-300" role="status">{status}</p>}
+              {status !== 'Loading saved contentâ€¦' && <p className="text-xs text-rose-300" role="status">{status}</p>}
             </form>
           ) : (
             <p className="mt-5 text-sm text-slate-300" role="status">{status}</p>
@@ -247,11 +247,11 @@ function PortfolioEditor({ onClose }) {
               <button type="button" onClick={signOut} className={buttonClass}>Sign out</button>
               <button type="button" onClick={onClose} className={buttonClass}>Close</button>
               <button type="submit" disabled={saving} className="rounded-lg bg-purple-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-purple-500 disabled:cursor-wait disabled:opacity-60">
-                {saving ? 'Saving…' : 'Save changes'}
+                {saving ? 'Savingâ€¦' : 'Save changes'}
               </button>
             </div>
           </div>
-          <p className="mt-2 text-xs text-slate-500" role="status">{status}</p>
+          <p className="mt-2 text-xs text-slate-400" role="status">{status}</p>
         </div>
 
         <div className="space-y-5">
@@ -273,7 +273,7 @@ function PortfolioEditor({ onClose }) {
               {draft.about.paragraphs.map((paragraph, index) => (
                 <div key={`about-${index}`} className="rounded-xl border border-white/10 p-3">
                   <div className="flex items-center justify-between gap-3">
-                    <span className="text-xs text-slate-500">Paragraph {index + 1}</span>
+                    <span className="text-xs text-slate-400">Paragraph {index + 1}</span>
                     <button type="button" onClick={() => remove(['about', 'paragraphs'], index)} className={buttonClass}>Remove</button>
                   </div>
                   <Field label="Text" value={paragraph} onChange={(value) => update(['about', 'paragraphs', index], value)} multiline rows={4} />
@@ -365,7 +365,7 @@ function PortfolioEditor({ onClose }) {
                 </div>
               ))}
             </div>
-            <button type="button" onClick={() => append(['awards', 'items'], { title: '', category: '', detail: '', icon: '✦' })} className={`${buttonClass} mt-3`}>+ Add award</button>
+            <button type="button" onClick={() => append(['awards', 'items'], { title: '', category: '', detail: '', icon: 'âœ¦' })} className={`${buttonClass} mt-3`}>+ Add award</button>
             <div className="mt-6 space-y-3">
               {draft.awards.photos.map((photo, index) => (
                 <div key={`award-photo-${index}`} className="flex flex-wrap items-end gap-3 rounded-xl border border-white/10 p-3">

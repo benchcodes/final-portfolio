@@ -1,12 +1,21 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { usePortfolioContent } from '../context/usePortfolioContent'
 import ArrowUpRight from './ArrowUpRight'
 
+const WIDE_QUERY = '(min-width: 48rem)'
+
 function Header() {
   const portfolioContent = usePortfolioContent()
-  const [isOpen, setIsOpen] = useState(false)
-  const closeMenu = () => setIsOpen(false)
+  const [isWide, setIsWide] = useState(() => window.matchMedia(WIDE_QUERY).matches)
   const githubUrl = portfolioContent.github || 'https://github.com/benchcodes'
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia(WIDE_QUERY)
+    const syncLayout = () => setIsWide(mediaQuery.matches)
+    syncLayout()
+    mediaQuery.addEventListener('change', syncLayout)
+    return () => mediaQuery.removeEventListener('change', syncLayout)
+  }, [])
 
   const links = [
     ['#home', 'Home'],
@@ -17,60 +26,52 @@ function Header() {
     ['#contact', 'Contact'],
   ]
 
+  function closeMenu(event) {
+    const menu = event.currentTarget.closest('[popover]')
+    if (menu?.matches(':popover-open')) menu.hidePopover()
+  }
+
   return (
-    <header className="site-header fixed inset-x-0 top-0 z-50 px-3 pt-2 text-white sm:px-5">
-      <nav className={`site-nav-shell mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 ${isOpen ? 'site-nav-shell-open' : ''}`}>
-        <div className="site-nav-row flex h-12 items-center justify-between">
-          <a href="#home" onClick={closeMenu} className="site-logo font-mono text-xs font-medium tracking-[0.16em] sm:text-sm">
-            {portfolioContent.brand}
-          </a>
+    <header className="site-header fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#08090c]/90 text-white backdrop-blur-md">
+      <nav
+        aria-label="Primary"
+        className={`site-nav-shell mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8 ${isWide ? 'site-nav-inline' : ''}`}
+      >
+        <a href="#home" onClick={closeMenu} className="site-logo text-sm font-semibold tracking-tight text-white sm:text-base">
+          {portfolioContent.brand}
+        </a>
 
-          <div className="site-nav hidden items-center gap-6 md:flex">
-            {links.map(([href, label]) => (
-              <a key={href} href={href} className="site-nav-link">{label}</a>
-            ))}
-            <a href={githubUrl} target="_blank" rel="noreferrer" className="site-nav-link">
-              GitHub <ArrowUpRight className="inline-block h-3.5 w-3.5 align-[-0.15em]" />
-            </a>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={isOpen}
-            className="menu-toggle inline-flex items-center justify-center rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-purple-400 md:hidden"
-          >
-            <svg
-              className={`h-5 w-5 menu-icon ${isOpen ? 'menu-icon-open' : ''}`}
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d={isOpen ? 'M6 18L18 6M6 6l12 12' : 'M4 6h16M4 12h16M4 18h16'}
-              />
-            </svg>
-          </button>
-        </div>
-
-        <div
-          className={`mobile-nav ${isOpen ? 'mobile-nav-open' : ''} md:hidden`}
-          aria-hidden={!isOpen}
-          inert={!isOpen}
+        <button
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+          className="menu-toggle inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-300"
         >
-          <div className="mobile-nav-inner">
-            {links.map(([href, label]) => (
-              <a key={href} href={href} onClick={closeMenu} className="mobile-nav-link">{label}</a>
-            ))}
-            <a href={githubUrl} target="_blank" rel="noreferrer" onClick={closeMenu} className="mobile-nav-link">
+          <svg
+            className="h-5 w-5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" className="site-menu" popover={isWide ? undefined : 'auto'}>
+          {links.map(([href, label]) => (
+            <li key={href}>
+              <a href={href} onClick={closeMenu} className="site-nav-link">{label}</a>
+            </li>
+          ))}
+          <li>
+            <a href={githubUrl} target="_blank" rel="noreferrer" onClick={closeMenu} className="site-nav-link">
               GitHub <ArrowUpRight className="inline-block h-3.5 w-3.5 align-[-0.15em]" />
             </a>
-          </div>
-        </div>
+          </li>
+        </ul>
       </nav>
     </header>
   )

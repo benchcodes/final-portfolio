@@ -21,28 +21,30 @@ const skillIcons = {
 function Skills() {
   const portfolioContent = usePortfolioContent()
   return (
-    <section className="w-full bg-[#0a0a0b] py-20">
+    <section className="w-full border-t border-white/5 bg-[#0a0b0f] py-24 sm:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="mb-10 max-w-2xl">
-          <h2 className="mb-3 text-3xl font-bold tracking-tight text-white">{portfolioContent.skillsSection.title}</h2>
-          <p className="text-base text-slate-400">{portfolioContent.skillsSection.description}</p>
+        <div data-reveal className="mb-12 max-w-2xl">
+          <p className="section-eyebrow">Skills</p>
+          <h2 className="section-heading">{portfolioContent.skillsSection.title}</h2>
+          <p className="mt-4 text-base leading-relaxed text-slate-400">{portfolioContent.skillsSection.description}</p>
         </div>
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-          {portfolioContent.skills.map((category) => (
+          {portfolioContent.skills.map((category, index) => (
             <div
               key={category.title}
-              className="skill-card rounded-xl border border-white/10 bg-[#101013] p-6"
+              data-reveal={index === 0 ? '0' : String(index)}
+              className="skill-card rounded-xl border border-white/10 bg-[#0e0f14] p-6"
             >
-              <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-purple-300">
+              <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-indigo-300">
                 {skillIcons[category.icon]}
               </div>
-              <h3 className="mb-1 text-lg font-semibold text-white">{category.title}</h3>
-              <p className="mb-4 text-sm text-slate-400">{category.subtitle}</p>
-              <ul className="space-y-2">
+              <h3 className="text-base font-semibold tracking-tight text-white">{category.title}</h3>
+              <p className="mt-1 text-sm text-slate-400">{category.subtitle}</p>
+              <ul className="mt-5 space-y-2.5 border-t border-white/5 pt-5">
                 {category.skills.map((skill) => (
                   <li key={skill} className="flex items-center text-sm text-slate-300">
-                    <span className="mr-2 h-1.5 w-1.5 rounded-full bg-purple-400" aria-hidden="true" />
+                    <span className="mr-2.5 h-1 w-1 shrink-0 rounded-full bg-indigo-400" aria-hidden="true" />
                     {skill}
                   </li>
                 ))}

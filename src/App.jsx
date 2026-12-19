@@ -19,24 +19,29 @@ function App() {
 
   return (
     <>
+      <a href="#main-content" className="skip-link">Skip to content</a>
       <Header />
-      <div id="home" className="hero-section relative flex flex-col items-center justify-center overflow-hidden bg-black py-16 pt-32">
-        <Profile />
-        <NameSection />
-      </div>
-      <div id="about">
-        <AboutMe />
-      </div>
-      <div id="skills">
-        <Skills />
-      </div>
-      <div id="projects">
-        <Project />
-      </div>
-      <Awards />
-      <div id="contact">
-        <Contact />
-      </div>
+      <main id="main-content" tabIndex={-1}>
+        <div id="home" className="hero-section relative overflow-hidden">
+          <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-5 pb-20 pt-28 sm:px-8 sm:pb-24 sm:pt-32 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:gap-10 lg:gap-16">
+            <NameSection />
+            <Profile />
+          </div>
+        </div>
+        <div id="about">
+          <AboutMe />
+        </div>
+        <div id="skills">
+          <Skills />
+        </div>
+        <div id="projects">
+          <Project />
+        </div>
+        <Awards />
+        <div id="contact">
+          <Contact />
+        </div>
+      </main>
       <Footer />
     </>
   )
